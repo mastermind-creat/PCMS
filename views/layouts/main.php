@@ -9,23 +9,14 @@ require_once __DIR__ . '/../../helpers/functions.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $pageTitle ?? APP_NAME ?> - <?= APP_SHORT_NAME ?></title>
     
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="<?= asset('css/tailwind.css') ?>">
     
     <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="<?= asset('vendor/fontawesome/css/all.min.css') ?>">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="<?= asset('css/custom.css') ?>">
-    
-    <style>
-        /* Custom Tailwind configuration */
-        @layer utilities {
-            .text-balance {
-                text-wrap: balance;
-            }
-        }
-    </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
     <!-- Loading Overlay -->

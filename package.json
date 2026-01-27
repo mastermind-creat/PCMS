@@ -1,0 +1,25 @@
+{
+  "name": "pcms",
+  "version": "1.0.0",
+  "description": "A production-ready, web-based financial management system built with PHP MVC architecture, MySQL, and Tailwind CSS for institutional petty cash tracking and approval workflows.",
+  "main": "index.js",
+  "scripts": {
+    "build": "npx tailwindcss -i ./public/css/input.css -o ./public/css/tailwind.css",
+    "watch": "npx tailwindcss -i ./public/css/input.css -o ./public/css/tailwind.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mastermind-creat/PCMS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mastermind-creat/PCMS/issues"
+  },
+  "homepage": "https://github.com/mastermind-creat/PCMS#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  }
+}

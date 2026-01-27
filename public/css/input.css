@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Tailwind configuration from main.php */
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
