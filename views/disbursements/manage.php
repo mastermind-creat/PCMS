@@ -51,6 +51,74 @@ ob_start();
     </div>
 </div>
 
+<!-- Financial Coaching & Analysis -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+    <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 flex items-center justify-between">
+        <div class="flex items-center space-x-6">
+            <div class="bg-orange-100 w-16 h-16 rounded-2xl flex items-center justify-center text-orange-600">
+                <i class="fas fa-fire-alt text-2xl"></i>
+            </div>
+            <div>
+                <p class="text-gray-500 text-xs font-bold uppercase tracking-widest">Average Daily Burn Rate</p>
+                <h3 class="text-2xl font-black text-gray-800 mt-1"><?= formatCurrency($analysis['daily_burn_rate']) ?> <span class="text-sm font-normal text-gray-500">/ day</span></h3>
+                <p class="text-xs text-gray-400 mt-1">Based on last 30 days expenditure</p>
+            </div>
+        </div>
+        <div class="text-right">
+            <p class="text-gray-500 text-xs font-bold uppercase tracking-widest">30-Day Total</p>
+            <p class="text-lg font-bold text-gray-700"><?= formatCurrency($analysis['last_30_days_total']) ?></p>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 flex items-center space-x-6">
+        <div class="bg-<?= $analysis['days_remaining'] < 7 ? 'red' : ($analysis['days_remaining'] < 14 ? 'yellow' : 'green') ?>-100 w-16 h-16 rounded-2xl flex items-center justify-center text-<?= $analysis['days_remaining'] < 7 ? 'red' : ($analysis['days_remaining'] < 14 ? 'yellow' : 'green') ?>-600">
+            <i class="fas fa-calendar-day text-2xl"></i>
+        </div>
+        <div>
+            <p class="text-gray-500 text-xs font-bold uppercase tracking-widest">Estimated Runway</p>
+            <h3 class="text-2xl font-black text-gray-800 mt-1"><?= $analysis['days_remaining'] ?> Days <span class="text-sm font-normal text-gray-500">remaining</span></h3>
+            <div class="w-full bg-gray-100 h-1.5 rounded-full mt-3 overflow-hidden">
+                <div class="bg-<?= $analysis['days_remaining'] < 7 ? 'red' : ($analysis['days_remaining'] < 14 ? 'yellow' : 'green') ?>-500 h-full" style="width: <?= min(100, ($analysis['days_remaining'] / 30) * 100) ?>%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Monthly Trends -->
+<div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 mb-10">
+    <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+        <i class="fas fa-chart-line mr-3 text-indigo-600"></i> Monthly Expenditure Trends
+    </h3>
+    <div class="flex items-end justify-between space-x-2 h-48 border-b border-gray-100 pb-2">
+        <?php 
+        $maxTrend = 0;
+        foreach ($analysis['trends'] as $trend) {
+            if ($trend['total_amount'] > $maxTrend) $maxTrend = $trend['total_amount'];
+        }
+        $maxTrend = $maxTrend ?: 1; // Avoid division by zero
+        ?>
+        
+        <?php if (empty($analysis['trends'])): ?>
+            <div class="w-full flex items-center justify-center h-full text-gray-400">
+                No trend data available for the last 6 months.
+            </div>
+        <?php else: ?>
+            <?php foreach ($analysis['trends'] as $trend): ?>
+                <?php $height = ($trend['total_amount'] / $maxTrend) * 100; ?>
+                <div class="flex-1 flex flex-col items-center group">
+                    <div class="relative w-full flex justify-center items-end h-32 px-1">
+                        <div class="absolute -top-8 bg-gray-800 text-white text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition shadow-lg pointer-events-none">
+                            <?= formatCurrency($trend['total_amount']) ?>
+                        </div>
+                        <div class="w-full max-w-[40px] bg-indigo-500 rounded-t-lg transition-all duration-500 group-hover:bg-indigo-600" style="height: <?= $height ?>%"></div>
+                    </div>
+                    <p class="text-[10px] font-bold text-gray-400 mt-3 uppercase"><?= date('M Y', strtotime($trend['month'] . '-01')) ?></p>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
+</div>
+
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
     <!-- Top-up Form -->
     <div class="lg:col-span-1">

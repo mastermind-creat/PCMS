@@ -95,11 +95,17 @@ ob_start();
                                     <?= getStatusLabel($request['status']) ?>
                                 </span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm flex items-center space-x-3">
                                 <a href="<?= url('requests/view?id=' . $request['id']) ?>" 
                                    class="text-blue-600 hover:text-blue-800 font-medium">
                                     <i class="fas fa-eye mr-1"></i> View
                                 </a>
+                                <?php if ($request['status'] === STATUS_DISBURSED): ?>
+                                <button onclick="printReceipt(<?= $request['id'] ?>)" 
+                                        class="text-indigo-600 hover:text-indigo-800 font-medium">
+                                    <i class="fas fa-print mr-1"></i> Print / Download
+                                </button>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -108,6 +114,14 @@ ob_start();
         </div>
     <?php endif; ?>
 </div>
+
+
+<script>
+function printReceipt(id) {
+    // Open the view page in a hidden iframe or new window to trigger print
+    const printWindow = window.open('<?= url('requests/view?id=') ?>' + id + '&print=true', '_blank');
+}
+</script>
 
 <?php
 $content = ob_get_clean();

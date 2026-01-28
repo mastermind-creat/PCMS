@@ -76,12 +76,15 @@
 
     .no-print,
     nav,
-    aside {
+    aside,
+    #sidebar,
+    .navbar {
         display: none !important;
     }
 
     .print-only,
-    .print-block {
+    .print-block,
+    .receipt-header {
         display: block !important;
     }
 
@@ -89,6 +92,7 @@
         background-color: white !important;
         margin: 0 !important;
         padding: 0 !important;
+        color: black !important;
     }
 
     main {
@@ -96,15 +100,53 @@
         padding: 0 !important;
         width: 100% !important;
         margin-top: 0 !important;
+        border: none !important;
+        max-width: 100% !important;
+    }
+
+    @page {
+        size: auto;
+        margin: 1cm;
     }
 
     .lg\:ml-64 {
         margin-left: 0 !important;
     }
 
-    .print-header-top {
-        margin-top: 2rem !important;
+    .shadow-lg,
+    .shadow-xl,
+    .shadow-md {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
     }
+
+    .rounded-xl,
+    .rounded-2xl {
+        border-radius: 8px !important;
+        overflow: visible !important;
+    }
+
+    .bg-indigo-50,
+    .bg-gray-50 {
+        background-color: transparent !important;
+        border: 1px solid #eee !important;
+    }
+
+    .text-indigo-900,
+    .text-gray-900,
+    .text-gray-800 {
+        color: black !important;
+    }
+
+    /* Ensure no page breaks inside receipt components */
+    .print-block,
+    .bg-white {
+        page-break-inside: avoid;
+    }
+}
+
+.receipt-header {
+    display: none;
 }
 
 /* Custom Scrollbar */

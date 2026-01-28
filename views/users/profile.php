@@ -77,24 +77,42 @@ ob_start();
             <!-- Current Password -->
             <div class="mb-4">
                 <label for="current_password" class="block text-sm font-medium text-gray-700 mb-2">Current Password</label>
-                <input type="password" id="current_password" name="current_password"
-                       class="block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                <div class="relative">
+                    <input type="password" id="current_password" name="current_password"
+                           class="block w-full px-4 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <button type="button" class="password-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition z-10 cursor-pointer" 
+                            data-target="current_password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- New Password -->
                 <div>
                     <label for="new_password" class="block text-sm font-medium text-gray-700 mb-2">New Password</label>
-                    <input type="password" id="new_password" name="new_password"
-                           class="block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <div class="relative">
+                        <input type="password" id="new_password" name="new_password"
+                               class="block w-full px-4 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <button type="button" class="password-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition z-10 cursor-pointer" 
+                                data-target="new_password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
                     <p class="mt-1 text-xs text-gray-500">Minimum <?= PASSWORD_MIN_LENGTH ?> characters</p>
                 </div>
                 
                 <!-- Confirm Password -->
                 <div>
                     <label for="confirm_password" class="block text-sm font-medium text-gray-700 mb-2">Confirm New Password</label>
-                    <input type="password" id="confirm_password" name="confirm_password"
-                           class="block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <div class="relative">
+                        <input type="password" id="confirm_password" name="confirm_password"
+                               class="block w-full px-4 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <button type="button" class="password-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition z-10 cursor-pointer" 
+                                data-target="confirm_password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

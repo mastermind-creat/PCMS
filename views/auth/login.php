@@ -38,8 +38,12 @@ ob_start();
                         <i class="fas fa-lock text-gray-400"></i>
                     </div>
                     <input type="password" id="password" name="password" required
-                           class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                           class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                            placeholder="••••••••">
+                    <button type="button" class="password-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition z-10 cursor-pointer" 
+                            data-target="password">
+                        <i class="fas fa-eye"></i>
+                    </button>
                 </div>
             </div>
             
@@ -63,13 +67,6 @@ ob_start();
             <p class="text-gray-600">Don't have an account? 
                 <a href="<?= url('auth/register') ?>" class="text-blue-600 hover:text-blue-700 font-semibold">Register here</a>
             </p>
-        </div>
-        
-        <!-- Default Credentials Info -->
-        <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <p class="text-xs text-blue-800 font-semibold mb-2"><i class="fas fa-info-circle mr-1"></i> Default Credentials:</p>
-            <p class="text-xs text-blue-700">Admin: admin@school.ac.ke / password123</p>
-            <p class="text-xs text-blue-700">HOD: hod.finance@school.ac.ke / password123</p>
         </div>
     </div>
 </div>

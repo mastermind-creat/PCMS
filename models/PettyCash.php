@@ -87,4 +87,38 @@ class PettyCash extends Model {
             return false;
         }
     }
+
+    /**
+     * Get financial analysis data
+     */
+    public function getFinancialAnalysis() {
+        // 1. Monthly Trends (Last 6 months)
+        $sql = "SELECT 
+                DATE_FORMAT(disbursement_date, '%Y-%m') as month,
+                SUM(amount) as total_amount
+                FROM disbursements
+                WHERE disbursement_date >= DATE_SUB(NOW(), INTERVAL 6 MONTH)
+                GROUP BY month
+                ORDER BY month ASC";
+        $stmt = $this->query($sql);
+        $trends = $stmt->fetchAll();
+
+        // 2. Burn Rate Analysis (Last 30 days)
+        $sql = "SELECT SUM(amount) as total FROM disbursements 
+                WHERE disbursement_date >= DATE_SUB(NOW(), INTERVAL 30 DAY)";
+        $stmt = $this->query($sql);
+        $last30Days = $stmt->fetch()['total'] ?? 0;
+        $dailyBurnRate = $last30Days / 30;
+
+        // 3. Balance Remaining Analysis
+        $balance = $this->getBalance();
+        $daysRemaining = $dailyBurnRate > 0 ? floor($balance['current_balance'] / $dailyBurnRate) : 999;
+
+        return [
+            'trends' => $trends,
+            'daily_burn_rate' => $dailyBurnRate,
+            'days_remaining' => $daysRemaining,
+            'last_30_days_total' => $last30Days
+        ];
+    }
 }

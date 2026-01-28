@@ -2,6 +2,13 @@
 ob_start();
 ?>
 
+<!-- Report Header (Print only) -->
+<div class="hidden print-block text-center mb-8 border-b-2 border-double border-gray-800 pb-6">
+    <h2 class="text-3xl font-black uppercase text-gray-900 tracking-tight">Sirembe Secondary School</h2>
+    <p class="text-lg font-bold text-gray-700">Financial Reports & Analytics</p>
+    <p class="text-sm font-mono mt-2">Generated on: <?= date('d/m/Y H:i') ?></p>
+</div>
+
 <!-- Page Header -->
 <div class="mb-8 flex items-center justify-between no-print">
     <div>
@@ -26,6 +33,14 @@ ob_start();
         </div>
         <h3 class="font-bold text-gray-800">Master Report</h3>
         <p class="text-xs text-gray-500 mt-2">Full consolidated overview of all data</p>
+    </a>
+    
+    <a href="<?= url('reports/monthly-summary') ?>" class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition border border-gray-100 flex flex-col items-center text-center group">
+        <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 mb-4 group-hover:bg-orange-600 group-hover:text-white transition">
+            <i class="fas fa-calendar-alt w-6 h-6"></i>
+        </div>
+        <h3 class="font-bold text-gray-800">Monthly Summary</h3>
+        <p class="text-xs text-gray-500 mt-2">Detailed report for a specific month</p>
     </a>
     
     <a href="<?= url('reports/transactions?start_date=' . $startDate . '&end_date=' . $endDate) ?>" class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition border border-gray-100 flex flex-col items-center text-center group">

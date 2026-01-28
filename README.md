@@ -25,51 +25,55 @@ A production-ready, web-based financial management system built with PHP MVC arc
 
 ### Prerequisites
 
-- XAMPP/LAMPP with PHP 7.4+ and MySQL 5.7+
-- Apache with mod_rewrite enabled
+- **XAMPP** (Windows) or **LAMPP** (Linux) with PHP 7.4+ and MySQL 5.7+
+- Apache with `mod_rewrite` enabled
 - Web browser (Chrome, Firefox, Safari, Edge)
 
 ### Setup Instructions
 
-1. **Clone or extract the project**
-   ```bash
-   cd /opt/lampp/htdocs
-   # Project should be in /opt/lampp/htdocs/PCMS
-   ```
+#### 1. Project Placement
+- **Windows**: Copy the project folder to `C:\xampp\htdocs\PCMS`
+- **Linux/macOS**: Copy the project folder to `/var/www/html/PCMS` or `/opt/lampp/htdocs/PCMS`
 
-2. **Create the database**
-   ```bash
-   mysql -u root -p
-   ```
-   Then run:
-   ```sql
-   source /opt/lampp/htdocs/PCMS/database/schema.sql
-   ```
+#### 2. Start Services
+- Open your XAMPP/LAMPP Control Panel and start **Apache** and **MySQL**.
 
-3. **Load sample data (optional)**
-   ```sql
-   source /opt/lampp/htdocs/PCMS/database/seed.sql
-   ```
+#### 3. Database Setup
+1. Open **phpMyAdmin** (usually at `http://localhost/phpmyadmin`).
+2. Create a new database named `pcms_db`.
+3. Import the schema:
+   - Click on the `pcms_db` database.
+   - Go to the **Import** tab.
+   - Choose the file `database/schema.sql` from the project directory.
+   - Click **Import** (or **Go**).
+4. (Optional) Import sample data using `database/seed.sql` in the same way.
 
-4. **Configure database connection**
-   Edit `config/database.php` if your MySQL credentials differ:
-   ```php
-   private $host = 'localhost';
-   private $database = 'pcms_db';
-   private $username = 'root';
-   private $password = '';
-   ```
+*Alternatively, using command line:*
+```bash
+mysql -u root -p -e "CREATE DATABASE pcms_db;"
+mysql -u root -p pcms_db < database/schema.sql
+# Optional: mysql -u root -p pcms_db < database/seed.sql
+```
 
-5. **Set permissions** (Linux/Mac)
-   ```bash
-   chmod -R 755 /opt/lampp/htdocs/PCMS
-   ```
+#### 4. Configuration
+Edit `config/database.php` if your MySQL credentials differ:
+```php
+private $host = '127.0.0.1'; // Recommended for Windows
+private $database = 'pcms_db';
+private $username = 'root';
+private $password = '';
+```
 
-6. **Access the application**
-   Open your browser and navigate to:
-   ```
-   http://localhost/PCMS/public
-   ```
+#### 5. Permissions (Linux/macOS only)
+```bash
+sudo chmod -R 755 /opt/lampp/htdocs/PCMS
+```
+
+#### 6. Access the Application
+Open your browser and navigate to:
+```
+http://localhost/PCMS/public
+```
 
 ## Default Credentials
 

@@ -73,18 +73,30 @@ ob_start();
                 <!-- Password -->
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password *</label>
-                    <input type="password" id="password" name="password" required
-                           class="block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-                           placeholder="••••••••">
+                    <div class="relative">
+                        <input type="password" id="password" name="password" required
+                               class="block w-full px-4 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                               placeholder="••••••••">
+                        <button type="button" class="password-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition z-10 cursor-pointer" 
+                                data-target="password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
                     <p class="mt-1 text-xs text-gray-500">Minimum <?= PASSWORD_MIN_LENGTH ?> characters</p>
                 </div>
                 
                 <!-- Confirm Password -->
                 <div>
                     <label for="confirm_password" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password *</label>
-                    <input type="password" id="confirm_password" name="confirm_password" required
-                           class="block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-                           placeholder="••••••••">
+                    <div class="relative">
+                        <input type="password" id="confirm_password" name="confirm_password" required
+                               class="block w-full px-4 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                               placeholder="••••••••">
+                        <button type="button" class="password-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition z-10 cursor-pointer" 
+                                data-target="confirm_password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
             

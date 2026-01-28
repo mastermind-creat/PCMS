@@ -110,8 +110,14 @@ ob_start();
         <!-- Password -->
         <div class="mt-6">
             <label for="password" class="block text-sm font-medium text-gray-700 mb-2">New Password (leave blank to keep current)</label>
-            <input type="password" id="password" name="password"
-                   class="block w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+            <div class="relative">
+                <input type="password" id="password" name="password"
+                       class="block w-full px-4 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                <button type="button" class="password-toggle absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition z-10 cursor-pointer" 
+                        data-target="password">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
             <p class="mt-1 text-xs text-gray-500">Minimum <?= PASSWORD_MIN_LENGTH ?> characters if changing</p>
         </div>
         

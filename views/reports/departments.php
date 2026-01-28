@@ -2,6 +2,13 @@
 ob_start();
 ?>
 
+<!-- Report Header (Print only) -->
+<div class="hidden print-block text-center mb-8 border-b-2 border-double border-gray-800 pb-6">
+    <h2 class="text-3xl font-black uppercase text-gray-900 tracking-tight">Sirembe Secondary School</h2>
+    <p class="text-lg font-bold text-gray-700">Departmental Expenditure Summary</p>
+    <p class="text-sm font-mono mt-2">Period: <?= formatDate($startDate) ?> to <?= formatDate($endDate) ?></p>
+</div>
+
 <!-- Print Controls (No Print) -->
 <div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between no-print gap-4">
     <div>

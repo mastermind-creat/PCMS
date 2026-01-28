@@ -37,12 +37,14 @@ $role = getCurrentUserRole();
         </div>
     </div>
     
-    <!-- Approved -->
+    <!-- Approved & Rejected -->
     <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500 hover:shadow-xl transition">
         <div class="flex items-center justify-between">
             <div>
-                <p class="text-gray-500 text-sm font-medium">Approved</p>
-                <h3 class="text-3xl font-bold text-gray-800 mt-2"><?= $stats['approved_count'] ?></h3>
+                <p class="text-gray-500 text-sm font-medium">Approved / Rejected</p>
+                <h3 class="text-3xl font-bold text-gray-800 mt-2">
+                    <?= $stats['approved_count'] ?> <span class="text-gray-300 mx-2">/</span> <span class="text-red-500"><?= $stats['rejected_count'] ?></span>
+                </h3>
             </div>
             <div class="bg-green-100 w-14 h-14 rounded-full flex items-center justify-center">
                 <i class="fas fa-check-circle text-green-600 text-2xl"></i>

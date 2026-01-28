@@ -122,3 +122,28 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+// Password visibility toggle
+document.addEventListener('click', function (e) {
+    const toggle = e.target.closest('.password-toggle');
+    if (toggle) {
+        e.preventDefault(); // Prevent any default button behavior
+        const inputId = toggle.getAttribute('data-target');
+        const input = document.getElementById(inputId);
+        const icon = toggle.querySelector('i');
+
+        if (input && icon) {
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        } else {
+            console.error('Password toggle: Input or Icon not found', { inputId, input, icon });
+        }
+    }
+});

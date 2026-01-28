@@ -4,7 +4,7 @@
  */
 
 // Application settings
-define('APP_NAME', 'Petty Cash Management System');
+define('APP_NAME', 'Sirembe Secondary School PCMS');
 define('APP_SHORT_NAME', 'PCMS');
 define('APP_VERSION', '1.0.0');
 

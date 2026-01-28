@@ -89,7 +89,7 @@ class DisbursementController extends Controller {
                 );
             }
             
-            $this->json(['success' => true, 'metssage' => 'Request rejected successfully']);
+        $this->json(['success' => true, 'message' => 'Request rejected successfully']);
             
         } catch (Exception $e) {
             $this->json(['success' => false, 'message' => 'An error occurred'], 500);
@@ -145,10 +145,12 @@ class DisbursementController extends Controller {
         
         $balance = $this->pettyCashModel->getBalance();
         $history = $this->pettyCashModel->getTopupHistory();
+        $analysis = $this->pettyCashModel->getFinancialAnalysis();
         
         $this->view('disbursements/manage', [
             'balance' => $balance,
-            'history' => $history
+            'history' => $history,
+            'analysis' => $analysis
         ]);
     }
 

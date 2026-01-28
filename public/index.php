@@ -4,11 +4,12 @@
  * Front Controller
  */
 
-// Start session
-session_start();
 
 // Load configuration
 require_once __DIR__ . '/../config/app.php';
+
+// Start session
+session_start();
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../helpers/functions.php';
 
@@ -65,6 +66,7 @@ $router->post('/petty-cash/sync', 'DisbursementController', 'sync', 'AuthMiddlew
 // Reports
 $router->get('/reports', 'ReportController', 'index', 'AuthMiddleware');
 $router->get('/reports/master', 'ReportController', 'master', 'AuthMiddleware');
+$router->get('/reports/monthly-summary', 'ReportController', 'monthlySummary', 'AuthMiddleware');
 $router->get('/reports/transactions', 'ReportController', 'transactions', 'AuthMiddleware');
 $router->get('/reports/users', 'ReportController', 'users', 'AuthMiddleware');
 $router->get('/reports/departments', 'ReportController', 'departments', 'AuthMiddleware');

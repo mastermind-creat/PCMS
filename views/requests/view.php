@@ -3,13 +3,32 @@ ob_start();
 $role = getCurrentUserRole();
 ?>
 
+<!-- Print Only Receipt Header -->
+<div class="hidden print-block text-center border-b-2 border-double border-gray-800 pb-6 mb-8">
+    <h1 class="text-3xl font-black uppercase text-gray-900 tracking-tight">Sirembe Secondary School</h1>
+    <p class="text-lg font-bold text-gray-700">Petty Cash Payment Receipt</p>
+    <div class="mt-4 flex justify-between text-sm font-mono text-gray-600 px-10">
+        <span>REC #: <?= $request['request_number'] ?></span>
+        <span>DATE: <?= date('d/m/Y') ?></span>
+    </div>
+</div>
+
 <!-- Page Header -->
-<div class="mb-8">
-    <a href="<?= url('requests') ?>" class="text-blue-600 hover:text-blue-700 font-medium mb-4 inline-block">
-        <i class="fas fa-arrow-left mr-2"></i> Back to Requests
-    </a>
-    <h1 class="text-3xl font-bold text-gray-800">Request Details</h1>
-    <p class="text-gray-600 mt-2"><?= $request['request_number'] ?></p>
+<div class="mb-8 flex items-center justify-between no-print">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-800">Request Details</h1>
+        <p class="text-gray-600 mt-2"><?= $request['request_number'] ?></p>
+    </div>
+    <div class="flex items-center space-x-3">
+        <a href="<?= url('requests') ?>" class="px-6 py-3 bg-white border border-gray-200 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition shadow-sm">
+            <i class="fas fa-arrow-left mr-2"></i> Back
+        </a>
+        <?php if (in_array($request['status'], [STATUS_APPROVED, STATUS_DISBURSED])): ?>
+        <button onclick="window.print()" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition shadow-lg flex items-center">
+            <i class="fas fa-print mr-2"></i> Print & Download
+        </button>
+        <?php endif; ?>
+    </div>
 </div>
 
 <!-- Request Information -->
@@ -153,6 +172,19 @@ function cancelRequest(id) {
 }
 </script>
 <?php endif; ?>
+
+<script>
+window.onload = function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('print')) {
+        setTimeout(() => {
+            window.print();
+            // Close window after print dialog is closed (optional)
+            // window.onafterprint = () => window.close();
+        }, 500);
+    }
+}
+</script>
 
 <?php
 $content = ob_get_clean();
